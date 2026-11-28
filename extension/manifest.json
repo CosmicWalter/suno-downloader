@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Suno Downloader",
+  "version": "0.1.0",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "minimum_chrome_version": "122",
+  "permissions": [
+    "storage",
+    "downloads",
+    "scripting",
+    "offscreen",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://suno.com/*",
+    "https://cdn1.suno.ai/*",
+    "https://cdn2.suno.ai/*",
+    "https://cdn1.suno.com/*",
+    "https://cdn2.suno.com/*",
+    "https://suno-data-uploads.s3.amazonaws.com/*"
+  ],
+  "background": {
+    "service_worker": "background.mjs",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Suno Downloader",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://suno.com/*"
+      ],
+      "js": [
+        "inline.js"
+      ],
+      "css": [
+        "inline.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

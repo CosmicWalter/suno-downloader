@@ -1,0 +1,197 @@
+{
+  "description": {
+    "message": "下载已获授权的 Suno 歌曲，支持单曲、批量、站内歌曲按钮和本地 WAV 转换。"
+  },
+  "free": {
+    "message": "完全免费 · 开源"
+  },
+  "connectionTitle": {
+    "message": "连接 Suno"
+  },
+  "openLibrary": {
+    "message": "打开 Suno"
+  },
+  "downloadCurrent": {
+    "message": "下载当前歌曲"
+  },
+  "refresh": {
+    "message": "刷新"
+  },
+  "library": {
+    "message": "歌曲库"
+  },
+  "format": {
+    "message": "下载格式"
+  },
+  "workspace": {
+    "message": "工作空间"
+  },
+  "allSongs": {
+    "message": "全部歌曲"
+  },
+  "waveLabel": {
+    "message": "WAV（本地转换）"
+  },
+  "filterSongs": {
+    "message": "查找歌曲"
+  },
+  "searchPlaceholder": {
+    "message": "搜索已加载的歌曲"
+  },
+  "selectVisible": {
+    "message": "全选当前结果"
+  },
+  "clear": {
+    "message": "清除"
+  },
+  "batch": {
+    "message": "下载所选（$ARG$）",
+    "placeholders": {
+      "arg": {
+        "content": "$1"
+      }
+    }
+  },
+  "more": {
+    "message": "加载更多"
+  },
+  "activity": {
+    "message": "下载记录"
+  },
+  "chromeDownloads": {
+    "message": "查看 Chrome 下载记录"
+  },
+  "support": {
+    "message": "赞助这个项目"
+  },
+  "supportCopy": {
+    "message": "所有功能永久免费。如果它对你有帮助，欢迎自愿赞助开发。"
+  },
+  "alipay": {
+    "message": "支付宝赞助收款码"
+  },
+  "wechat": {
+    "message": "微信支付赞助收款码"
+  },
+  "privacy": {
+    "message": "隐私政策"
+  },
+  "untitled": {
+    "message": "未命名歌曲"
+  },
+  "selectSong": {
+    "message": "选择《$ARG$》",
+    "placeholders": {
+      "arg": {
+        "content": "$1"
+      }
+    }
+  },
+  "downloadSong": {
+    "message": "下载《$ARG$》",
+    "placeholders": {
+      "arg": {
+        "content": "$1"
+      }
+    }
+  },
+  "download": {
+    "message": "下载"
+  },
+  "retry": {
+    "message": "重试"
+  },
+  "openSong": {
+    "message": "到 Suno 查看"
+  },
+  "notReadyShort": {
+    "message": "生成中"
+  },
+  "lockedShort": {
+    "message": "需在 Suno 解锁"
+  },
+  "loading": {
+    "message": "正在加载…"
+  },
+  "connected": {
+    "message": "已连接"
+  },
+  "needsSuno": {
+    "message": "请检查 Suno"
+  },
+  "emptyLibrary": {
+    "message": "本页没有歌曲。"
+  },
+  "added": {
+    "message": "已加入下载队列。"
+  },
+  "queued": {
+    "message": "等待下载"
+  },
+  "preparing": {
+    "message": "正在准备音频"
+  },
+  "starting": {
+    "message": "正在开始下载"
+  },
+  "downloading": {
+    "message": "正在保存到 Chrome 下载目录"
+  },
+  "done": {
+    "message": "已保存到 Chrome 下载目录。"
+  },
+  "connection": {
+    "message": "连接 Suno 失败，请刷新 Suno 网页后重试。"
+  },
+  "openSuno": {
+    "message": "请在当前 Chrome 打开并登录 Suno。"
+  },
+  "signin": {
+    "message": "请在 Suno 登录后重试。"
+  },
+  "denied": {
+    "message": "Suno 未授权导出该歌曲或格式。"
+  },
+  "missing": {
+    "message": "Suno 找不到这首歌曲或工作空间。"
+  },
+  "busy": {
+    "message": "Suno 请求过于频繁，请稍后重试。"
+  },
+  "invalid": {
+    "message": "下载请求无效。"
+  },
+  "source": {
+    "message": "Suno 返回了未识别的下载来源。"
+  },
+  "timeout": {
+    "message": "Suno 仍在准备文件，请稍后重试。"
+  },
+  "waveError": {
+    "message": "本地 WAV 转换失败，可尝试下载 M4A。"
+  },
+  "durationError": {
+    "message": "音频时长校验未通过。"
+  },
+  "notReady": {
+    "message": "这首歌尚未生成完成。"
+  },
+  "locked": {
+    "message": "请在 Suno 的下载菜单解锁这首歌曲后重试。"
+  },
+  "interrupted": {
+    "message": "浏览器下载已中断。"
+  },
+  "checkDownloads": {
+    "message": "请先查看 Chrome 下载记录，再决定是否重试。"
+  },
+  "downloadError": {
+    "message": "下载失败，请重试。"
+  },
+  "queueFull": {
+    "message": "队列已满，请等部分任务完成后再试。"
+  },
+  "batchLimit": {
+    "message": "每批最多下载 50 首歌曲。"
+  }
+}

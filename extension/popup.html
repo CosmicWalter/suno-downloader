@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suno Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main class="shell">
+  <header class="header">
+    <img class="logo" src="icons/48.png" width="34" height="34" alt="">
+    <div><h1>Suno Downloader</h1><p data-i18n="free"></p></div>
+    <span id="version"></span>
+  </header>
+
+  <section class="panel connection">
+    <div class="heading"><h2 data-i18n="connectionTitle"></h2><span id="connection" class="badge" role="status"></span></div>
+    <div class="row">
+      <a href="https://suno.com/me" target="_blank" rel="noopener" data-i18n="openLibrary"></a>
+      <div class="spacer"></div>
+      <button id="current" type="button" hidden data-i18n="downloadCurrent"></button>
+      <button id="refresh" class="quiet" type="button" data-i18n="refresh"></button>
+    </div>
+  </section>
+
+  <section class="panel catalog">
+    <h2 data-i18n="library"></h2>
+    <div class="filters">
+      <label><span data-i18n="workspace"></span><select id="workspace"></select></label>
+      <label><span data-i18n="format"></span><select id="format">
+        <option value="m4a">M4A</option><option value="mp3">MP3</option>
+        <option value="wav" data-i18n="waveLabel"></option>
+      </select></label>
+    </div>
+    <label class="search"><span data-i18n="filterSongs"></span><input type="search" id="search" data-placeholder="searchPlaceholder"></label>
+    <div class="toolbar">
+      <label><input type="checkbox" id="select-visible"><span data-i18n="selectVisible"></span></label>
+      <button class="quiet" id="clear" type="button" data-i18n="clear"></button>
+      <button id="batch" type="button"></button>
+    </div>
+    <p id="notice" role="status"></p>
+    <ul id="songs" class="songs" data-aria="library"></ul>
+    <button class="quiet" id="more" type="button" hidden data-i18n="more"></button>
+  </section>
+
+  <details class="panel activity" id="activity" hidden>
+    <summary><span data-i18n="activity"></span><span id="activity-count" class="badge"></span></summary>
+    <ul id="jobs" class="songs"></ul>
+    <a href="chrome://downloads/" id="chrome-downloads" data-i18n="chromeDownloads"></a>
+  </details>
+
+  <footer class="panel support">
+    <details>
+      <summary data-i18n="support"></summary>
+      <p data-i18n="supportCopy"></p>
+      <div class="payment">
+        <figure><img data-src="support/alipay.png" width="148" height="148" data-aria="alipay"><figcaption>Alipay · 支付宝</figcaption></figure>
+        <figure><img data-src="support/wechat.png" width="148" height="148" data-aria="wechat"><figcaption>WeChat Pay · 微信支付</figcaption></figure>
+      </div>
+    </details>
+    <nav><a href="https://github.com/CosmicWalter/suno-downloader" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/CosmicWalter/suno-downloader/blob/main/PRIVACY.md" target="_blank" rel="noopener" data-i18n="privacy"></a></nav>
+  </footer>
+</main>
+<script type="module" src="popup.mjs"></script>
+</body>
+</html>

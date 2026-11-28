@@ -1,0 +1,51 @@
+button.suno-dl-control {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 25px;
+  min-height: 25px;
+  vertical-align: middle;
+  padding: 3px 5px;
+  margin-inline: 4px;
+  border: 1px solid currentColor;
+  border-radius: 7px;
+  color: inherit;
+  font: 600 12px/1 system-ui, sans-serif;
+  cursor: pointer;
+  opacity: .8;
+}
+button.suno-dl-control:hover { opacity: 1; }
+button.suno-dl-control:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+button.suno-dl-control:disabled { cursor: progress; opacity: .55; }
+.suno-dl-arrow {
+  width: 13px;
+  height: 13px;
+  display: inline-block;
+  position: relative;
+  border-bottom: 1.5px solid currentColor;
+}
+.suno-dl-arrow::before, .suno-dl-arrow::after {
+  position: absolute;
+  content: '';
+  left: 50%;
+}
+.suno-dl-arrow::before { width: 1.5px; height: 8px; top: 0; background: currentColor; translate: -50% 0; }
+.suno-dl-arrow::after { width: 5px; height: 5px; top: 3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateX(-50%) rotate(45deg); }
+#suno-dl-toast {
+  position: fixed;
+  z-index: 2147483647;
+  bottom: 18px;
+  right: 18px;
+  max-width: min(360px, calc(100vw - 36px));
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: white;
+  background: #163c32;
+  font: 500 14px/1.4 system-ui, sans-serif;
+  pointer-events: none;
+  opacity: 0;
+}
+#suno-dl-toast[data-visible="true"] { opacity: 1; }

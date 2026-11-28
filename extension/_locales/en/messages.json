@@ -1,0 +1,197 @@
+{
+  "description": {
+    "message": "Download authorized Suno songs individually or in batches. Includes song-page controls and local WAV conversion."
+  },
+  "free": {
+    "message": "Free and open source"
+  },
+  "connectionTitle": {
+    "message": "Suno connection"
+  },
+  "openLibrary": {
+    "message": "Open Suno"
+  },
+  "downloadCurrent": {
+    "message": "Download current song"
+  },
+  "refresh": {
+    "message": "Refresh"
+  },
+  "library": {
+    "message": "Song library"
+  },
+  "format": {
+    "message": "Download format"
+  },
+  "workspace": {
+    "message": "Workspace"
+  },
+  "allSongs": {
+    "message": "All songs"
+  },
+  "waveLabel": {
+    "message": "WAV (local)"
+  },
+  "filterSongs": {
+    "message": "Find songs"
+  },
+  "searchPlaceholder": {
+    "message": "Filter loaded songs"
+  },
+  "selectVisible": {
+    "message": "Select visible"
+  },
+  "clear": {
+    "message": "Clear"
+  },
+  "batch": {
+    "message": "Download selected ($ARG$)",
+    "placeholders": {
+      "arg": {
+        "content": "$1"
+      }
+    }
+  },
+  "more": {
+    "message": "Load more"
+  },
+  "activity": {
+    "message": "Downloads"
+  },
+  "chromeDownloads": {
+    "message": "Open Chrome downloads"
+  },
+  "support": {
+    "message": "Support this project"
+  },
+  "supportCopy": {
+    "message": "All features are free. If you find the extension helpful, you can support its development."
+  },
+  "alipay": {
+    "message": "Alipay sponsorship QR code"
+  },
+  "wechat": {
+    "message": "WeChat Pay sponsorship QR code"
+  },
+  "privacy": {
+    "message": "Privacy"
+  },
+  "untitled": {
+    "message": "Untitled song"
+  },
+  "selectSong": {
+    "message": "Select $ARG$",
+    "placeholders": {
+      "arg": {
+        "content": "$1"
+      }
+    }
+  },
+  "downloadSong": {
+    "message": "Download $ARG$",
+    "placeholders": {
+      "arg": {
+        "content": "$1"
+      }
+    }
+  },
+  "download": {
+    "message": "Download"
+  },
+  "retry": {
+    "message": "Retry"
+  },
+  "openSong": {
+    "message": "Open in Suno"
+  },
+  "notReadyShort": {
+    "message": "Still generating"
+  },
+  "lockedShort": {
+    "message": "Unlock in Suno"
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "connected": {
+    "message": "Connected"
+  },
+  "needsSuno": {
+    "message": "Check Suno"
+  },
+  "emptyLibrary": {
+    "message": "No songs on this page."
+  },
+  "added": {
+    "message": "Added to the download queue."
+  },
+  "queued": {
+    "message": "Queued"
+  },
+  "preparing": {
+    "message": "Preparing audio"
+  },
+  "starting": {
+    "message": "Starting download"
+  },
+  "downloading": {
+    "message": "Saving to Chrome downloads"
+  },
+  "done": {
+    "message": "Saved to Chrome downloads."
+  },
+  "connection": {
+    "message": "Could not connect to Suno. Refresh the Suno tab and try again."
+  },
+  "openSuno": {
+    "message": "Open Suno in this Chrome profile and sign in."
+  },
+  "signin": {
+    "message": "Sign in on Suno and try again."
+  },
+  "denied": {
+    "message": "Suno did not authorize this export or format."
+  },
+  "missing": {
+    "message": "Suno could not find this song or workspace."
+  },
+  "busy": {
+    "message": "Suno is rate limiting requests. Try again shortly."
+  },
+  "invalid": {
+    "message": "This download request is invalid."
+  },
+  "source": {
+    "message": "Suno returned an unrecognized download source."
+  },
+  "timeout": {
+    "message": "Suno is still preparing the file. Try again later."
+  },
+  "waveError": {
+    "message": "Local WAV conversion failed. Try downloading M4A."
+  },
+  "durationError": {
+    "message": "The audio length could not be verified."
+  },
+  "notReady": {
+    "message": "This song is still generating."
+  },
+  "locked": {
+    "message": "Use Suno’s Download menu to unlock this song, then try again."
+  },
+  "interrupted": {
+    "message": "The browser download was interrupted."
+  },
+  "checkDownloads": {
+    "message": "Check Chrome downloads before trying again."
+  },
+  "downloadError": {
+    "message": "Download failed. Try again."
+  },
+  "queueFull": {
+    "message": "The queue is full. Wait for some downloads to finish."
+  },
+  "batchLimit": {
+    "message": "Select up to 50 songs per batch."
+  }
+}
