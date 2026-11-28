@@ -5,7 +5,7 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "test": "node --test tests/core.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/publish.test.mjs",
     "build": "python3 scripts/build.py",
     "test:browser": "node --test tests/browser.test.mjs"
   },

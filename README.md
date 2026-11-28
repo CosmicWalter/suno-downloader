@@ -34,3 +34,5 @@ npm run build
 所有功能免费开放。扩展弹窗底部的「赞助这个项目」可展开支付宝、微信支付收款码。反馈问题请使用 [GitHub Issues](https://github.com/CosmicWalter/suno-downloader/issues)。
 
 本项目由 CosmicWalter 独立维护，与 Suno 无隶属关系。采用 [MIT 许可证](LICENSE)。查看[隐私政策](PRIVACY.md)。
+
+商店提交与 GitHub Actions 发布配置见[商店发布说明](store/release.md)。

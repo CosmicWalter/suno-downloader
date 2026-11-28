@@ -1,0 +1,109 @@
+name: Build and submit extensions
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      store:
+        description: Store to submit the current version to
+        type: choice
+        options: [both, chrome, edge]
+        default: both
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - id: version
+        name: Verify package versions and release ref
+        run: node scripts/release-version.mjs
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Install browser test dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg
+          npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: npm run build
+      - uses: actions/upload-artifact@v6
+        with:
+          name: suno-downloader-${{ steps.version.outputs.version }}
+          path: dist/suno-downloader-${{ steps.version.outputs.version }}.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  chrome:
+    name: Submit Chrome Web Store update
+    needs: build
+    if: needs.build.outputs.release == 'true' && vars.CHROME_PUBLISH_ENABLED == 'true' && (github.event_name != 'workflow_dispatch' || inputs.store != 'edge')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: chrome-web-store
+    concurrency:
+      group: chrome-web-store
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v6
+        with:
+          name: suno-downloader-${{ needs.build.outputs.version }}
+          path: dist
+      - run: node scripts/store-publish.mjs chrome "$VERSION" "dist/suno-downloader-$VERSION.zip"
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+
+  edge:
+    name: Submit Microsoft Edge Add-ons update
+    needs: build
+    if: needs.build.outputs.release == 'true' && vars.EDGE_PUBLISH_ENABLED == 'true' && (github.event_name != 'workflow_dispatch' || inputs.store != 'chrome')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment: edge-addons
+    concurrency:
+      group: edge-addons
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v6
+        with:
+          name: suno-downloader-${{ needs.build.outputs.version }}
+          path: dist
+      - run: node scripts/store-publish.mjs edge "$VERSION" "dist/suno-downloader-$VERSION.zip"
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
