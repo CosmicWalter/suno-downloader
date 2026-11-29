@@ -1,7 +1,6 @@
 export const songId = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 export const formats = ['m4a', 'mp3', 'wav'];
 export const activeStates = new Set(['queued', 'preparing', 'starting', 'downloading']);
-export const songURL = id => 'https://suno.com/song/' + id;
 
 const mediaHosts = new Set([
   'cdn1.suno.ai', 'cdn2.suno.ai', 'cdn1.suno.com', 'cdn2.suno.com',

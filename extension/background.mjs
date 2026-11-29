@@ -153,45 +153,24 @@ async function enqueue(ids, format, tabId) {
   return keys;
 }
 
-function songPage(url) {
-  const match = /^https:\/\/suno\.com\/song\/([^/?#]+)/i.exec(url || '');
-  return match && songId.test(match[1]) ? match[1].toLowerCase() : null;
-}
-
-async function handle(message, sender, popup) {
-  if (message.type === 'enqueue') {
-    if (!popup && message.ids?.length !== 1) throw fail('invalid');
-    const { format = 'm4a' } = await chrome.storage.local.get('format');
-    return enqueue(message.ids, popup ? message.format : format, popup ? message.tabId : sender.tab?.id);
-  }
-  if (message.type === 'status' && typeof message.key === 'string') {
-    const job = (await jobs()).find(item => item.key === message.key);
-    if (job && job.tabId === sender.tab?.id) return { state: job.state, error: job.error };
-    // Jobs can expire from the active session.
-    if (!job) return { state: 'failed', error: 'interrupted' };
-  }
-  if (!popup) throw fail('invalid');
-  if (message.type === 'context') {
-    const tab = await sunoTab(message.tabId);
-    return { tabId: tab.id, song: songPage(tab.url) };
-  }
-  if (message.type === 'library') {
-    const tab = await sunoTab(message.tabId);
-    return suno(tab.id, 'library', { page: message.page, workspace: message.workspace });
-  }
-  if (message.type === 'workspaces') {
-    const tab = await sunoTab(message.tabId);
-    return suno(tab.id, 'workspaces');
+async function handle(message, tabId) {
+  if (message.type === 'enqueue') return enqueue(message.ids, message.format, tabId);
+  if (message.type === 'status' && Array.isArray(message.keys) && message.keys.length <= 50 &&
+      message.keys.every(key => typeof key === 'string' && songId.test(key))) {
+    const list = await jobs();
+    return message.keys.map(key => {
+      const job = list.find(item => item.key === key);
+      return job ? { key, state: job.state, error: job.error }
+        : { key, state: 'failed', error: 'interrupted' };
+    });
   }
   throw fail('invalid');
 }
 
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
-  if (message?.target !== 'downloader' || sender.id !== chrome.runtime.id) return;
-  const popup = sender.url?.split('?')[0] === chrome.runtime.getURL('popup.html');
-  const inline = sender.origin === 'https://suno.com' && sender.frameId === 0 && sender.tab;
-  if (!popup && !inline) return;
-  handle(message, sender, popup).then(data => reply({ data }),
+  if (message?.target !== 'downloader' || sender.id !== chrome.runtime.id ||
+      sender.origin !== 'https://suno.com' || sender.frameId !== 0 || !sender.tab) return;
+  handle(message, sender.tab.id).then(data => reply({ data }),
     error => reply({ error: error.code || 'connection' }));
   return true;
 });

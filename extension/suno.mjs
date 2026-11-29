@@ -17,14 +17,7 @@ export async function suno(tabId, operation, args) {
 export async function requestInSuno(operation, args) {
   const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
   if (location.origin !== 'https://suno.com') return { error: 'connection' };
-  const page = args.page;
-  const validPage = Number.isInteger(page) && page >= 0 && page <= 999;
   let path;
-  if (operation === 'workspaces') path = '/api/project/me?page=1';
-  if (operation === 'library' && validPage && !args.workspace) path = '/api/feed/v2?page=' + page;
-  if (operation === 'library' && validPage && uuid.test(args.workspace)) {
-    path = '/api/project/' + args.workspace + '?page=' + page;
-  }
   if (operation === 'song' && uuid.test(args.id)) path = '/api/feed/?ids=' + args.id;
   if (operation === 'export' && uuid.test(args.id) && ['m4a', 'mp3'].includes(args.format)) {
     path = '/api/download/clip/' + args.id + '?format=' + args.format;
@@ -58,11 +51,6 @@ export async function requestInSuno(operation, args) {
     }
     const body = await response.json();
     const label = item => typeof item === 'string' ? item.slice(0, 180) : '';
-    if (operation === 'workspaces') {
-      const projects = Array.isArray(body?.projects) ? body.projects : [];
-      return { data: projects.filter(item => uuid.test(item?.id)).slice(0, 100)
-        .map(item => ({ id: item.id, name: label(item.name || item.title) })) };
-    }
     if (operation === 'export') {
       if (body?.ok === true && body.status === 'ready' && typeof body.download_url === 'string') {
         return { data: { url: body.download_url } };
@@ -75,11 +63,8 @@ export async function requestInSuno(operation, args) {
     const clips = rows.map(item => item?.clip ?? item).filter(item => uuid.test(item?.id)).slice(0, 100)
       .map(item => ({ id: item.id, title: label(item.title), ready: item.status === 'complete',
         unlocked: item.is_download_unlocked === true, duration: Number(item.metadata?.duration) || 0 }));
-    if (operation === 'song') {
-      const song = clips.find(item => item.id === args.id);
-      return song ? { data: song } : { error: 'missing' };
-    }
-    return { data: clips };
+    const song = clips.find(item => item.id.toLowerCase() === args.id);
+    return song ? { data: song } : { error: 'missing' };
   } catch {
     return { error: 'connection' };
   }

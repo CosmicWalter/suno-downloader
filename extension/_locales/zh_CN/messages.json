@@ -5,44 +5,14 @@
   "free": {
     "message": "完全免费 · 开源"
   },
-  "connectionTitle": {
-    "message": "连接 Suno"
-  },
   "openLibrary": {
     "message": "打开 Suno"
-  },
-  "downloadCurrent": {
-    "message": "下载当前歌曲"
-  },
-  "refresh": {
-    "message": "刷新"
-  },
-  "library": {
-    "message": "歌曲库"
   },
   "format": {
     "message": "下载格式"
   },
-  "workspace": {
-    "message": "工作空间"
-  },
-  "allSongs": {
-    "message": "全部歌曲"
-  },
   "waveLabel": {
     "message": "WAV（本地转换）"
-  },
-  "filterSongs": {
-    "message": "查找歌曲"
-  },
-  "searchPlaceholder": {
-    "message": "搜索已加载的歌曲"
-  },
-  "selectVisible": {
-    "message": "全选当前结果"
-  },
-  "clear": {
-    "message": "清除"
   },
   "batch": {
     "message": "下载所选（$ARG$）",
@@ -51,15 +21,6 @@
         "content": "$1"
       }
     }
-  },
-  "more": {
-    "message": "加载更多"
-  },
-  "activity": {
-    "message": "下载记录"
-  },
-  "chromeDownloads": {
-    "message": "查看 Chrome 下载记录"
   },
   "support": {
     "message": "赞助这个项目"
@@ -79,63 +40,11 @@
   "untitled": {
     "message": "未命名歌曲"
   },
-  "selectSong": {
-    "message": "选择《$ARG$》",
-    "placeholders": {
-      "arg": {
-        "content": "$1"
-      }
-    }
-  },
-  "downloadSong": {
-    "message": "下载《$ARG$》",
-    "placeholders": {
-      "arg": {
-        "content": "$1"
-      }
-    }
-  },
-  "download": {
-    "message": "下载"
-  },
-  "retry": {
-    "message": "重试"
-  },
-  "openSong": {
-    "message": "到 Suno 查看"
-  },
-  "notReadyShort": {
-    "message": "生成中"
-  },
-  "lockedShort": {
-    "message": "需在 Suno 解锁"
-  },
-  "loading": {
-    "message": "正在加载…"
-  },
-  "connected": {
-    "message": "已连接"
-  },
-  "needsSuno": {
-    "message": "请检查 Suno"
-  },
   "emptyLibrary": {
     "message": "本页没有歌曲。"
   },
   "added": {
     "message": "已加入下载队列。"
-  },
-  "queued": {
-    "message": "等待下载"
-  },
-  "preparing": {
-    "message": "正在准备音频"
-  },
-  "starting": {
-    "message": "正在开始下载"
-  },
-  "downloading": {
-    "message": "正在保存到 Chrome 下载目录"
   },
   "done": {
     "message": "已保存到 Chrome 下载目录。"
@@ -193,5 +102,28 @@
   },
   "batchLimit": {
     "message": "每批最多下载 50 首歌曲。"
+  },
+  "pageGuide": {
+    "message": "在 Suno 打开歌曲的「⋯」菜单，选择 Suno Downloader。多首歌曲可在 Suno 原网页点击「批量下载」。"
+  },
+  "batchTitle": {
+    "message": "批量下载"
+  },
+  "batchHint": {
+    "message": "从当前页面勾选歌曲。需要解锁的曲目请先使用 Suno 的下载菜单。"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "batchResult": {
+    "message": "下载结束，成功 $SAVED$ 首，失败 $FAILED$ 首。",
+    "placeholders": {
+      "saved": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
   }
 }

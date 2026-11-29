@@ -5,44 +5,14 @@
   "free": {
     "message": "Free and open source"
   },
-  "connectionTitle": {
-    "message": "Suno connection"
-  },
   "openLibrary": {
     "message": "Open Suno"
-  },
-  "downloadCurrent": {
-    "message": "Download current song"
-  },
-  "refresh": {
-    "message": "Refresh"
-  },
-  "library": {
-    "message": "Song library"
   },
   "format": {
     "message": "Download format"
   },
-  "workspace": {
-    "message": "Workspace"
-  },
-  "allSongs": {
-    "message": "All songs"
-  },
   "waveLabel": {
     "message": "WAV (local)"
-  },
-  "filterSongs": {
-    "message": "Find songs"
-  },
-  "searchPlaceholder": {
-    "message": "Filter loaded songs"
-  },
-  "selectVisible": {
-    "message": "Select visible"
-  },
-  "clear": {
-    "message": "Clear"
   },
   "batch": {
     "message": "Download selected ($ARG$)",
@@ -51,15 +21,6 @@
         "content": "$1"
       }
     }
-  },
-  "more": {
-    "message": "Load more"
-  },
-  "activity": {
-    "message": "Downloads"
-  },
-  "chromeDownloads": {
-    "message": "Open Chrome downloads"
   },
   "support": {
     "message": "Support this project"
@@ -79,63 +40,11 @@
   "untitled": {
     "message": "Untitled song"
   },
-  "selectSong": {
-    "message": "Select $ARG$",
-    "placeholders": {
-      "arg": {
-        "content": "$1"
-      }
-    }
-  },
-  "downloadSong": {
-    "message": "Download $ARG$",
-    "placeholders": {
-      "arg": {
-        "content": "$1"
-      }
-    }
-  },
-  "download": {
-    "message": "Download"
-  },
-  "retry": {
-    "message": "Retry"
-  },
-  "openSong": {
-    "message": "Open in Suno"
-  },
-  "notReadyShort": {
-    "message": "Still generating"
-  },
-  "lockedShort": {
-    "message": "Unlock in Suno"
-  },
-  "loading": {
-    "message": "Loading…"
-  },
-  "connected": {
-    "message": "Connected"
-  },
-  "needsSuno": {
-    "message": "Check Suno"
-  },
   "emptyLibrary": {
     "message": "No songs on this page."
   },
   "added": {
     "message": "Added to the download queue."
-  },
-  "queued": {
-    "message": "Queued"
-  },
-  "preparing": {
-    "message": "Preparing audio"
-  },
-  "starting": {
-    "message": "Starting download"
-  },
-  "downloading": {
-    "message": "Saving to Chrome downloads"
   },
   "done": {
     "message": "Saved to Chrome downloads."
@@ -193,5 +102,28 @@
   },
   "batchLimit": {
     "message": "Select up to 50 songs per batch."
+  },
+  "pageGuide": {
+    "message": "On Suno, open a song’s ⋯ menu and choose Suno Downloader. For several songs, use Batch downloads on the Suno page."
+  },
+  "batchTitle": {
+    "message": "Batch downloads"
+  },
+  "batchHint": {
+    "message": "Choose songs from this page. Use Suno’s own Download menu to unlock songs when needed."
+  },
+  "close": {
+    "message": "Close"
+  },
+  "batchResult": {
+    "message": "Downloads finished: $SAVED$ saved, $FAILED$ failed.",
+    "placeholders": {
+      "saved": {
+        "content": "$1"
+      },
+      "failed": {
+        "content": "$2"
+      }
+    }
   }
 }

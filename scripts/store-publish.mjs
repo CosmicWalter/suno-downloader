@@ -119,7 +119,7 @@ export async function publish(store, version, bytes, {
   }
   await operation(url + '/draft/package', 'application/zip', bytes, 'Edge upload');
   await operation(url, 'application/json', JSON.stringify({
-    notes: 'Sign in to Suno, then select an already unlocked song in the extension to test downloading. The extension saves authorized Suno audio and supports local WAV conversion.',
+    notes: 'Sign in to Suno. Open an already unlocked song’s More options menu and choose Suno Downloader, then M4A or WAV. The extension saves authorized Suno audio and supports local WAV conversion.',
   }), 'Edge submission');
   log('Edge accepted the submission. Certification status is available in Partner Center.');
 }
